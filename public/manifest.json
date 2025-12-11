@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Worklog - AI Conversation Summarizer",
+  "version": "1.0.0",
+  "description": "Summarize your daily conversations with ChatGPT and Gemini.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "vite.svg",
+      "48": "vite.svg",
+      "128": "vite.svg"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://gemini.google.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
